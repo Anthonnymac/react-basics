@@ -9,7 +9,7 @@ function App() {
   return(
     <>
     <Navbar/>
-    <Herosection time={"12:00"} date={"26 november"} year={"2025"}/>
+    {/* <Herosection time={"12:00"} date={"26 november"} year={"2025"}/> */}
     <Form/>
     <Footer copyright={"othermanconcept"} ownerright={"Mac-Anthony"}/>
     </>                                    

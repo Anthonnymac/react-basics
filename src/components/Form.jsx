@@ -1,4 +1,5 @@
-import React from "react";
+import { LogIn } from "lucide-react";
+import React, { useEffect } from "react";
 import { useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
 
@@ -7,6 +8,10 @@ export function Form() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+
+  useEffect(() => {
+    document.title = formData ? "Sign Up." : "Log In."
+  }, [formData])
 
   const handleSubmit = (event) => {
     event.preventDefault();
