@@ -10,8 +10,8 @@ export function Form() {
   const [password, setPassword] = useState("");
 
   useEffect(() => {
-    document.title = formData ? "Sign Up." : "Log In."
-  }, [formData])
+    document.title = formData ? "Sign Up" : "Log In";
+  }, [formData]);
 
   const handleSubmit = (event) => {
     event.preventDefault();
@@ -29,52 +29,55 @@ export function Form() {
       return;
     }
 
-    if (formData) {
-      toast.success("Account created successfully");
-    } else {
-      toast.success("Logged in successfully");
-    }
+    toast.success(formData ? "Account created!" : "Logged in!");
   };
 
   return (
     <>
-      <form className="form-input" onSubmit={handleSubmit}>
-        <p className="text-3xl font-bold">{formData ? "Sign up" : "Login"}</p>
+      <div className="form-container">
+        <form className="form-card" onSubmit={handleSubmit}>
+          <h1 className="form-title">{formData ? "Create Account" : "Welcome Back"}</h1>
+          <p className="form-sub">
+            {formData ? "Sign up to get started" : "Login to continue"}
+          </p>
 
-        <input
-          type="email"
-          placeholder="Enter your email"
-          onChange = {(event) => setEmail(event.target.value)}
-        />
-
-        {formData && (
           <input
-            type="text"
-            placeholder="Enter your name"
-            onChange = {(event) => setName(event.target.value)}
+            type="email"
+            placeholder="Email Address"
+            onChange={(event) => setEmail(event.target.value)}
           />
-        )}
 
-        <input
-          type="password"
-          placeholder="Enter your password"
-          onChange = {(event) => setPassword(event.target.value)}
-        />
+          {formData && (
+            <input
+              type="text"
+              placeholder="Full Name"
+              onChange={(event) => setName(event.target.value)}
+            />
+          )}
 
-        <button type="submit">Submit</button>
+          <input
+            type="password"
+            placeholder="Password"
+            onChange={(event) => setPassword(event.target.value)}
+          />
 
-        <p>
-          {formData ? "Already have an account? " : "Don't have an account? "}
-          <span
-            className="text-blue-800 cursor-pointer"
-            onClick = {() => setFormData(!formData)}
-          >
-            {formData ? "Login" : "Sign Up"}
-          </span>
-        </p>
+          <button type="submit" className="submit-btn">
+            {formData ? "Create Account" : "Login"}
+          </button>
 
-        <Toaster />
-      </form>
+          <p className="toggle-text">
+            {formData ? "Already have an account? " : "Don't have an account? "}
+            <span
+              className="toggle-link"
+              onClick={() => setFormData(!formData)}
+            >
+              {formData ? "Login" : "Sign Up"}
+            </span>
+          </p>
+        </form>
+      </div>
+
+      <Toaster />
     </>
   );
 }
